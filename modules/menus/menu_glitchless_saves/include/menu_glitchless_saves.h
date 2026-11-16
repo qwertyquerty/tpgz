@@ -3,6 +3,9 @@
 #include "menus/menu.h"
 
 enum GlitchlessPracticeIndex {
+    GL_GOATS_1_INDEX,
+    GL_MAILBOX_JUMP_INDEX,
+    GL_SLINGSHOT_TUTORIAL_INDEX,
     GL_FARON_TWILIGHT_INDEX,
     GL_FOREST_INDEX,
     GL_DIABABA_INDEX,

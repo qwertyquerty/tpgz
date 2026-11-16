@@ -5,6 +5,9 @@
 #include "menus/utils/menu_mgr.h"
 
 static Line lines[GL_SAVES_NUM] = {
+    {"goats 1", GL_GOATS_1_INDEX, "Goat herding 1"},
+    {"mailbox jump", GL_MAILBOX_JUMP_INDEX, "Jump onto Uli's mailbox to get the yellows"},
+    {"slingshot tutorial", GL_SLINGSHOT_TUTORIAL_INDEX, "Slingshot and sword tutorial"},
     {"faron twilight", GL_FARON_TWILIGHT_INDEX, "Faron Twilight tears"},
     {"forest temple", GL_FOREST_INDEX, "The Forest Temple segment"},
     {"diababa", GL_DIABABA_INDEX, "Forest Temple boss"},
