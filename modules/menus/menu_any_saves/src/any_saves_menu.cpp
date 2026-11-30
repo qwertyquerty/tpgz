@@ -7,6 +7,7 @@
 static Line lines[ANY_SAVES_COUNT] = {
     {"ordon gate clip", ORDON_GATE_CLIP_INDEX, "Gate Clip outside Ordon Spring"},
     {"back in time", BACK_IN_TIME_INDEX, "Back in Time off the Ordon Spring bridge"},
+    {"bit save", BIT_SAVE_INDEX, "Post Back in Time savewarp"},
     {"goats", GOATS_INDEX, "Goat herding 2"},
     {"sewers", SEWERS_INDEX, "Hyrule Castle Sewers"},
     {"sewers tower", SEWERS_TOWER_INDEX, "Tower section in Hyrule Castle Sewers"},

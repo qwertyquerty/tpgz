@@ -114,5 +114,6 @@ void SaveMngSpecial_DMTPoe();
 
 void SaveMngSpecial_RemoveAreaBannerBefore_ZorasDomain();
 void SaveMngSpecial_RemoveAreaBannerBefore_Snowpeak();
+void SaveMngSpecial_EponaLipClip();
 
 #endif

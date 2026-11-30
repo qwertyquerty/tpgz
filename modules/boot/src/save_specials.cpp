@@ -2,6 +2,7 @@
 #include "d/d_meter2_info.h"
 #include "f_op/f_op_actor_tag.h"
 #include "d/actor/d_a_alink.h"
+#include "d/actor/d_a_horse.h"
 #include "d/actor/d_a_obj_lv4RailWall.h"
 #include "d/actor/d_a_obj_swspinner.h"
 #include "save_specials.h"
@@ -648,7 +649,6 @@ KEEP_FUNC void SaveMngSpecial_ZD_Yellows() {
 
 KEEP_FUNC void SaveMngSpecial_RopeSkip() {
     setNextStageLayer(2);
-    //setRestartMode(g_dComIfG_gameInfo.info.getRestart().getLastMode() | (0x100000)); // holding first sol
 }
 
 KEEP_FUNC void SaveMngSpecial_HoldSol() {
@@ -860,4 +860,12 @@ KEEP_FUNC void SaveMngSpecial_RemoveAreaBannerBefore_ZorasDomain() {
 KEEP_FUNC void SaveMngSpecial_RemoveAreaBannerBefore_Snowpeak() {
     char stageName[] = "F_SP114";
     g_dComIfG_gameInfo.play.setLastPlayStageName(stageName);
+}
+
+KEEP_FUNC void SaveMngSpecial_EponaLipClip() {
+    gSaveManager.injectDefault_during();
+    gSaveManager.setSaveAngle(24503);
+    gSaveManager.setSavePosition(-13923.3896484375f, 0.0f, -14066.7587890625f);
+    gSaveManager.setLinkInfo();
+    setRestartMode(1); // on epona
 }

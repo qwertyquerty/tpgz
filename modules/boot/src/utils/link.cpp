@@ -204,7 +204,7 @@ KEEP_FUNC void GZ_setTunicColor() {
             g = 0x00;
             b = 0x00;
             break;
-        case 0xFFFFFFFF:
+        case ORANGE:
             r = 0x20;
             g = 0x10;
             b = 0x00;
