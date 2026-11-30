@@ -3,6 +3,7 @@
 enum AnyPracticeIndex {
     ORDON_GATE_CLIP_INDEX,
     BACK_IN_TIME_INDEX,
+    BIT_SAVE_INDEX,
     GOATS_INDEX,
     SEWERS_INDEX,
     SEWERS_TOWER_INDEX,
@@ -120,5 +121,4 @@ public:
     virtual void draw();
 
 private:
-    Line lines[ANY_SAVES_COUNT];
 };
