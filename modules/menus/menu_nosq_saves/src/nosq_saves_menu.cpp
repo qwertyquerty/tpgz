@@ -5,6 +5,7 @@
 #include "menus/utils/menu_mgr.h"
 
 static Line lines[NOSQ_SAVES_COUNT] = {
+    {"epona lip clip", NOSQ_EPONA_LIP_CLIP_INDEX, "Epona OoB clip next to Coro's house"},
     {"bokoblin push", NOSQ_BOKO_PUSH_INDEX, "Push Bokoblins to Trill"},
     {"sword and shield skip", NOSQ_HUGO_INDEX, "Hangin' with Hugo"},
     {"faron twilight", NOSQ_FARON_TWILIGHT_INDEX, "Faron Twilight segment"},
@@ -68,6 +69,7 @@ void NoSQSavesMenu::draw() {
 
     if (GZ_getButtonTrig(SELECTION_BUTTON)) {
         special NoSQSpecials[] = {
+            special(NOSQ_EPONA_LIP_CLIP_INDEX, NULL, SaveMngSpecial_EponaLipClip),
             special(NOSQ_HUGO_INDEX, SaveMngSpecial_Hugo, SaveMngSpecial_SpawnHugo),
             // special(NOSQ_KARG_INDEX, SaveMngSpecial_KargOoB, NULL),
             special(NOSQ_KB2_SKIP_INDEX, SaveMngSpecial_KB2Skip, NULL),

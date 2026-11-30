@@ -1,5 +1,6 @@
 #include "Z2AudioLib/Z2StatusMgr.h"
 #include "d/actor/d_a_alink.h"
+#include "d/actor/d_a_horse.h"
 #include "utils/link.h"
 #include <cstdio>
 #include "pos_settings.h"
@@ -302,4 +303,68 @@ KEEP_FUNC void GZ_displayDisplacementInfo() {
                          spriteOffset.y + 100.0f, 0xFFFFFFFF,
                          GZ_checkDropShadows());
     }
+}
+
+KEEP_FUNC void GZ_displayEponaInfo() {
+    if (!GZStng_getData(STNG_TOOLS_EPONA_DEBUG, false)) {
+        return;
+    }
+
+    Vec2 spriteOffset = GZ_getSpriteOffset(STNG_SPRITES_EPONA_INFO);
+    const int lineLength = 23;
+
+    char epona_x[lineLength];
+    char epona_y[lineLength];
+    char epona_z[lineLength];
+    char epona_angle[lineLength];
+    char epona_speed[lineLength];
+    char epona_anm_frame_0[lineLength];
+    char epona_anm_frame_1[lineLength];
+    char epona_anm_frame_2[lineLength];
+
+    daHorse_c* horse_p = dComIfGp_getHorseActor();
+    if (horse_p) {
+        snprintf(epona_x, sizeof(epona_x), "epona-x: %.4f", horse_p->current.pos.x);
+        snprintf(epona_y, sizeof(epona_y), "epona-y: %.4f", horse_p->current.pos.y);
+        snprintf(epona_z, sizeof(epona_z), "epona-z: %.4f", horse_p->current.pos.z);
+        snprintf(epona_angle, sizeof(epona_angle), "epona-angle: %d", (uint16_t)horse_p->shape_angle.y);
+        snprintf(epona_speed, sizeof(epona_speed), "epona-speed: %.4f", horse_p->speedF);
+        snprintf(epona_anm_frame_0, sizeof(epona_anm_frame_0), "epona-anm-frame-0: %d", (uint16_t)horse_p->getAnmFrame(0));
+        snprintf(epona_anm_frame_1, sizeof(epona_anm_frame_1), "epona-anm-frame-1: %d", (uint16_t)horse_p->getAnmFrame(1));
+        snprintf(epona_anm_frame_2, sizeof(epona_anm_frame_2), "epona-anm-frame-2: %d", (uint16_t)horse_p->getAnmFrame(2));
+    } else {
+        snprintf(epona_x, sizeof(epona_x), "epona-x: n/a");
+        snprintf(epona_y, sizeof(epona_y), "epona-y: n/a");
+        snprintf(epona_z, sizeof(epona_z), "epona-z: n/a");
+        snprintf(epona_angle, sizeof(epona_angle), "epona-angle: n/a");
+        snprintf(epona_speed, sizeof(epona_speed), "epona-speed: n/a");
+        snprintf(epona_anm_frame_0, sizeof(epona_anm_frame_0), "epona-anm-frame-0: n/a");
+        snprintf(epona_anm_frame_1, sizeof(epona_anm_frame_1), "epona-anm-frame-1: n/a");
+        snprintf(epona_anm_frame_2, sizeof(epona_anm_frame_2), "epona-anm-frame-2: n/a");
+    }
+
+    Font::GZ_drawStr(epona_x, spriteOffset.x,
+                    spriteOffset.y + 0.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_y, spriteOffset.x,
+                    spriteOffset.y + 20.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_z, spriteOffset.x,
+                    spriteOffset.y + 40.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_angle, spriteOffset.x,
+                    spriteOffset.y + 60.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_speed, spriteOffset.x,
+                    spriteOffset.y + 80.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_anm_frame_0, spriteOffset.x,
+                    spriteOffset.y + 100.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_anm_frame_1, spriteOffset.x,
+                    spriteOffset.y + 120.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
+    Font::GZ_drawStr(epona_anm_frame_2, spriteOffset.x,
+                    spriteOffset.y + 140.0f, 0xFFFFFFFF,
+                    GZ_checkDropShadows());
 }

@@ -17,6 +17,8 @@ static Line lines[SPRITES_AMNT] = {
                 {"input viewer", VIEWER_INDEX, "Change input viewer position", false},
                 {"link debug info", DEBUG_INFO_INDEX, "Change link debug info position",
                  false},
+                {"epona debug info", EPONA_INFO_INDEX, "Change epona debug info position",
+                 false},
                 {"displacement", DISPLACEMENT_INDEX, "Change link displacement info position",
                  false},
                 {"stage info", STAGE_INFO_INDEX, "Change link stage info position",
@@ -48,10 +50,13 @@ void drawCursor(Vec2 pos) {
     Draw::drawRectOutline(cycle ? g_cursorColor : 0xFFFFFFFF, makeVec2(pos.x, pos.y - 10), makeVec2(0, 20), 0xA);
 }
 
+// order needs to match
 GZSettingID l_mapping[] = {
     STNG_SPRITES_MENU,
     STNG_SPRITES_INPUT_VIEWER,
     STNG_SPRITES_DEBUG_INFO,
+    STNG_SPRITES_EPONA_INFO,
+    STNG_SPRITES_DISPLACEMENT,
     STNG_SPRITES_STAGE_INFO,
     STNG_SPRITES_TIMER_SPR,
     STNG_SPRITES_LOAD_TIMER_SPR,
@@ -60,7 +65,6 @@ GZSettingID l_mapping[] = {
     STNG_SPRITES_HEAP_INFO,
     STNG_SPRITES_MASH_INFO,
     STNG_SPRITES_TRANSFORM_IND,
-    STNG_SPRITES_DISPLACEMENT
 };
 
 void PosSettingsMenu::draw() {

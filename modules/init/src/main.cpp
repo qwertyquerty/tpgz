@@ -48,6 +48,7 @@ void main() {
     g_drawListener->addListener(GZ_displayLinkInfo);
     g_drawListener->addListener(GZ_displayStageInfo);
     g_drawListener->addListener(GZ_displayDisplacementInfo);
+    g_drawListener->addListener(GZ_displayEponaInfo);
     g_drawListener->addListener(GZ_drawHeapInfo);
     g_drawListener->addListener(Timer::drawTimer);
     g_drawListener->addListener(Timer::drawLoadTimer);
@@ -135,6 +136,7 @@ void GZ_PosSettings_initDefaults() {
     GZStng_add(STNG_SPRITES_MENU, new Vec2(makeVec2(25.f, 60.f)), sizeof(Vec2));
     GZStng_add(STNG_SPRITES_DEBUG_INFO, new Vec2(makeVec2(450.0f, 200.f)), sizeof(Vec2));
     GZStng_add(STNG_SPRITES_STAGE_INFO, new Vec2(makeVec2(145.0f, 350.f)), sizeof(Vec2));
+    GZStng_add(STNG_SPRITES_EPONA_INFO, new Vec2(makeVec2(250.f, 360.f)), sizeof(Vec2));
     GZStng_add(STNG_SPRITES_TIMER_SPR, new Vec2(makeVec2(450.0f, 420.f)), sizeof(Vec2));
     GZStng_add(STNG_SPRITES_LOAD_TIMER_SPR, new Vec2(makeVec2(450.0f, 30.f)), sizeof(Vec2));
     GZStng_add(STNG_SPRITES_IGT_TIMER_SPR, new Vec2(makeVec2(35.0f, 30.f)), sizeof(Vec2));
