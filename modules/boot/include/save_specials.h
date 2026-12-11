@@ -116,4 +116,6 @@ void SaveMngSpecial_RemoveAreaBannerBefore_ZorasDomain();
 void SaveMngSpecial_RemoveAreaBannerBefore_Snowpeak();
 void SaveMngSpecial_EponaLipClip();
 
+void SaveMngSpecial_DeathSword2();
+
 #endif

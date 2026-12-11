@@ -869,3 +869,7 @@ KEEP_FUNC void SaveMngSpecial_EponaLipClip() {
     gSaveManager.setLinkInfo();
     setRestartMode(1); // on epona
 }
+
+KEEP_FUNC void SaveMngSpecial_DeathSword2() {
+    //setActionMode(ACTION_OPACI_WAIT_e, 0);
+}
