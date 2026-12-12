@@ -17,6 +17,7 @@
 #include "f_pc/f_pc_name.h"
 #include "m_Do/m_Do_printf.h"
 #include "rels/include/defines.h"
+#include "fifo_queue.h"
 
 
 static inline void setRestartMode(u32 mode) {
@@ -870,6 +871,23 @@ KEEP_FUNC void SaveMngSpecial_EponaLipClip() {
     setRestartMode(1); // on epona
 }
 
+static bool isDeathSword(fopAc_ac_c& act) {
+    return act.base.base.name == fpcNm_E_VT_e;
+}
+
 KEEP_FUNC void SaveMngSpecial_DeathSword2() {
-    //setActionMode(ACTION_OPACI_WAIT_e, 0);
+    class daE_VT_c { // death sword
+    public:
+        /* 0x0000 */ fopEn_enemy_c base;
+        /* 0x05AC */ u8 field_0x5ac[0x4752 - 0x5ac];
+        /* 0x0131C */ int mAction;
+        /* 0x01320 */ int mMode;
+    };
+
+    daE_VT_c* death_sword = (daE_VT_c*)find_actor(isDeathSword);
+    
+    if (death_sword != NULL) {
+        death_sword->mMode = 0;
+        death_sword->mAction = 0; // ACTION_OPACI_WAIT_e
+    }
 }
