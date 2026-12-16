@@ -5,6 +5,8 @@
 #include "gz_flags.h"
 #include "rels/include/defines.h"
 #include "menus/utils/menu_mgr.h"
+#include "d/d_meter2_info.h"
+#include "Z2AudioLib/Z2AudioMgr.h"
 
 #define MAX_ORDON_SWORD_OPT 3
 #define MAX_MASTER_SWORD_OPT 3
@@ -35,7 +37,9 @@ static Line lines[EQUIPMENT_INDEX_COUNT] = {
                  MAX_BOMB_CAPACITY_OPT},
                 {"wallet upgrade:", WALLET_INDEX, "Wallet Capacity", false, NULL, MAX_WALLET_OPT},
                 {"arrow capacity:", ARROW_CAPACITY_INDEX, "Arrow Quiver Capacity", false, NULL,
-                 MAX_ARROW_CAPACITY_OPT}
+                 MAX_ARROW_CAPACITY_OPT},
+                {"remove sword", REMOVE_SWORD_INDEX, "Set Link's currently equipped sword to none", false},
+                {"remove shield", REMOVE_SHIELD_INDEX, "Set Link's currently equipped shield to none", false},
 };
 
 KEEP_FUNC EquipmentMenu::EquipmentMenu(Cursor& cursor)
@@ -335,6 +339,21 @@ void EquipmentMenu::draw() {
     default:
         cursor.move(0, MENU_LINE_NUM);
         break;
+    }
+
+    if (GZ_getButtonTrig(SELECTION_BUTTON)) {
+        switch (cursor.y) {
+            case REMOVE_SWORD_INDEX:
+                dMeter2Info_setSword(dItemNo_NONE_e, false);
+                Z2GetAudioMgr()->seStart(Z2SE_SY_ITEM_SET_X, NULL, 0, 0, 1.0f, 1.0f, -1.0f, -1.0f, 0);
+                dMeter2Info_set2DVibration();
+                break;
+            case REMOVE_SHIELD_INDEX:
+                dMeter2Info_setShield(dItemNo_NONE_e, false);
+                Z2GetAudioMgr()->seStart(Z2SE_SY_ITEM_SET_X, NULL, 0, 0, 1.0f, 1.0f, -1.0f, -1.0f, 0);
+                dMeter2Info_set2DVibration();
+                break;
+            }
     }
 
     setEquipment();
