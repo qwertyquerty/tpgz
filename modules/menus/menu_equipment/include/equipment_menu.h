@@ -24,6 +24,8 @@ enum EquipmentIndex {
     BOMB_CAPACITY_INDEX,
     WALLET_INDEX,
     ARROW_CAPACITY_INDEX,
+    REMOVE_SWORD_INDEX,
+    REMOVE_SHIELD_INDEX,
 
     EQUIPMENT_INDEX_COUNT
 };
@@ -37,7 +39,6 @@ public:
     virtual void draw();
 
 private:
-    Line lines[EQUIPMENT_INDEX_COUNT];
 
     void resetIndex();
     void getEquipment();
