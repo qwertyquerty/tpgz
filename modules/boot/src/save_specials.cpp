@@ -13,10 +13,12 @@
 #include "f_op/f_op_actor_iter.h"
 #include "d/actor/d_a_b_ds.h"
 #include "d/actor/d_a_e_zs.h"
+#include "d/actor/d_a_e_vt.h"
 #include "d/actor/d_a_obj_lv4sand.h"
 #include "f_pc/f_pc_name.h"
 #include "m_Do/m_Do_printf.h"
 #include "rels/include/defines.h"
+#include "fifo_queue.h"
 
 
 static inline void setRestartMode(u32 mode) {
@@ -868,4 +870,16 @@ KEEP_FUNC void SaveMngSpecial_EponaLipClip() {
     gSaveManager.setSavePosition(-13923.3896484375f, 0.0f, -14066.7587890625f);
     gSaveManager.setLinkInfo();
     setRestartMode(1); // on epona
+}
+
+static bool isDeathSword(fopAc_ac_c& act) {
+    return act.base.base.name == fpcNm_E_VT_e;
+}
+
+KEEP_FUNC void SaveMngSpecial_DeathSword2() {
+    daE_VA_c* death_sword = static_cast<daE_VA_c*>(find_actor(isDeathSword));
+    if (death_sword == NULL) return;
+    
+    *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&g_dComIfG_gameInfo.info.getZone(0).getBit()) + 4) = 1024; // gate closed
+    death_sword->setActionMode(daE_VA_c::ACTION_OPACI_WAIT_e, 0); // opaque wait mode after phase 1, will start cutscene
 }

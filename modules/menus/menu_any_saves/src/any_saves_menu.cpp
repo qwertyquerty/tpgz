@@ -70,6 +70,7 @@ static Line lines[ANY_SAVES_COUNT] = {
     {"human movement", AG_HUMAN_MVT_INDEX, "Navigate backwards through epic spinner room"},
     {"stalfos skip", AG_TSS_INDEX, "Triple Stalfos Skip before Death Sword"},
     {"death sword", DSS_INDEX, "Arbiter's Grounds miniboss"},
+    {"death sword 2", DSS_2_INDEX, "Death Sword's 2nd phase"},
     {"epic spinner room", EPIC_SPINNER_INDEX, "Backtrack to Stallord via epic spinner room"},
     {"stallord", STALLORD_INDEX, "Arbiter's Grounds boss"},
     {"stallord cad", STALLORD_CAD_INDEX, "Clawshot actor displacement using Joseph the staltroop"},
@@ -188,6 +189,7 @@ void AnySavesMenu::draw() {
             special(SOL_2_BACKTRACK_INDEX, NULL, SaveMngSpecial_SolBacktrackCamera),
             special(GORGE_VOID_INDEX, SaveMngSpecial_BossFlags, SaveMngSpecial_GorgeVoid),
             special(MORPHEEL_2_INDEX, SaveMngSpecial_BossFlags, SaveMngSpecial_Morpheel2),
+            special(DSS_2_INDEX, SaveMngSpecial_BossFlags, SaveMngSpecial_DeathSword2, 60),
         };
         SaveManager::triggerLoad(cursor.y, "any", AnySpecials, ARRAY_COUNT(AnySpecials));
         g_menuMgr->hide();
