@@ -1,6 +1,7 @@
 #include "Z2AudioLib/Z2StatusMgr.h"
 #include "d/actor/d_a_alink.h"
 #include "d/actor/d_a_horse.h"
+#include "d/actor/d_a_obj_mgate.h"
 #include "utils/link.h"
 #include <cstdio>
 #include "pos_settings.h"
@@ -10,6 +11,42 @@
 #include "tools.h"
 #include "rels/include/defines.h"
 #include "commands.h"
+
+#include "f_op/f_op_actor_mng.h"
+#include "f_op/f_op_actor_iter.h"
+#include "f_op/f_op_actor_tag.h"
+
+typedef bool (*predicate_t)(fopAc_ac_c&);
+
+fopAc_ac_c* find_actor1(predicate_t const& predicate) {
+    if (predicate == NULL) {
+        return NULL;
+    }
+    node_class* node = g_fopAcTg_Queue.mpHead;
+    fopAc_ac_c* actorData = NULL;
+    for (int i = 0; i < g_fopAcTg_Queue.mSize; i++) {
+        if (node != NULL) {
+            create_tag_class* tag = (create_tag_class*)node;
+            fopAc_ac_c* tmpData = (fopAc_ac_c*)tag->mpTagData;
+            if (predicate(*tmpData)) {
+                actorData = tmpData;
+                break;
+            }
+            node = node->mpNextNode;
+        }
+    }
+    return actorData;
+}
+
+#if defined(WII_NTSCU_10) || defined(WII_PAL)
+#define GATE_ID 98
+#else
+#define GATE_ID 100
+#endif
+
+static bool isOrdonGate(fopAc_ac_c& act) {
+    return act.base.base.name == GATE_ID && act.base.base.parameters == 0x00000121;
+}
 
 KEEP_FUNC void GZ_displayLinkInfo() {
     if (!GZStng_getData(STNG_TOOLS_LINK_DEBUG, false)) {
@@ -32,6 +69,7 @@ KEEP_FUNC void GZ_displayLinkInfo() {
         char ground_angle[22];
         char collision_flags[22];
         char demo_mode[22];
+        char ordon_gate_phase[22];
 
         snprintf(link_angle, sizeof(link_angle), "angle: %d",
                  (uint16_t)dComIfGp_getPlayer(0)->shape_angle.y);
@@ -47,6 +85,17 @@ KEEP_FUNC void GZ_displayLinkInfo() {
             slope = ((daAlink_c*)dComIfGp_getPlayer(0))->getGroundAngle(&((daAlink_c*)dComIfGp_getPlayer(0))->mLinkAcch.m_gnd, dComIfGp_getPlayer(0)->current.angle.y);
         } else {
             slope = 0;
+        }
+
+        daObjMGate_c* gate = static_cast<daObjMGate_c*>(find_actor1(isOrdonGate));
+
+        if (gate != NULL) {
+            int counter = *reinterpret_cast<int*>(reinterpret_cast<u8*>(gate) + 0x5C8);
+            //mGateSwingMultiplier * cM_ssin(mCounter * 4000);
+            f32 mult = cM_ssin(counter * 4000);
+            snprintf(ordon_gate_phase, sizeof(ordon_gate_phase), "gate phase: %.2f", mult);
+        } else {
+            snprintf(ordon_gate_phase, sizeof(ordon_gate_phase), "gate phase: n/a");
         }
     
         snprintf(ground_angle, sizeof(ground_angle), "slope: %d", slope);
@@ -74,6 +123,9 @@ KEEP_FUNC void GZ_displayLinkInfo() {
                          GZ_checkDropShadows());
         Font::GZ_drawStr(link_z, spriteOffset.x,
                          spriteOffset.y + 120.0f, 0xFFFFFFFF,
+                         GZ_checkDropShadows());
+        Font::GZ_drawStr(ordon_gate_phase, spriteOffset.x,
+                         spriteOffset.y + 140.0f, 0xFFFFFFFF,
                          GZ_checkDropShadows());
             
         if (GZ_checkAdvancedMode()) {
