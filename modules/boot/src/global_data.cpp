@@ -25,6 +25,7 @@ KEEP_VAR TriggerViewItem g_triggerViewFlags[TRIGGER_VIEW_MAX] = {
     {VIEW_ATTN_DISTS, false},
     {VIEW_MIST_AVOID, false},
     {VIEW_LEEVER_RANGE, false},
+    {VIEW_GOAT_NAMES, false},
 };
 
 KEEP_VAR ProjectionLine g_ljaProjectionLine;

@@ -14,6 +14,9 @@
 #include "rels/include/defines.h"
 #include "global_data.h"
 
+#define COLOR_GOAT_LABEL 0x80FFD9FF
+#define GOAT_LABEL_SIZE 10.0f
+
 namespace TriggerViewer {
 
 typedef void (*drawCallback)(fopAc_ac_c*);
@@ -460,6 +463,89 @@ void drawShadowbeastDetect(fopAc_ac_c* actor) {
     dDbVw_drawLineXlu(center, endpos2, lineColor, 1, 10);
 }
 
+void drawGoats(fopAc_ac_c* actor) {
+    cXyz pos = actor->current.pos;
+    if (pos.x < -10450.0f) {
+        return; // in pen
+    }
+    cXyz home = actor->home.pos;
+    pos.y += 150.0f; // put name above goat
+    cXyz proj2d;
+    mDoLib_project(&pos, &proj2d); // project 3d goat position to 2d screen position
+    proj2d.x = proj2d.x - 26.0f; // center align
+    if (proj2d.x < 0.0f || proj2d.x >= FB_WIDTH || proj2d.y < 0.0f || proj2d.y >= FB_HEIGHT) return;
+
+    char name[20];
+    switch ((int) home.x) {
+        case -7852:
+            sprintf(name, "[0] Jackie");
+            break;
+        case -7757:
+            sprintf(name, "[0] Blake");
+            break;
+        case -7601:
+            sprintf(name, "[0] Adam");
+            break;
+        case -5897:
+            sprintf(name, "[1] Mackenzie");
+            break;
+        case -5992:
+            sprintf(name, "[1] Alyssa");
+            break;
+        case -6068:
+            sprintf(name, "[1] Claire");
+            break;
+        case -6120:
+            sprintf(name, "[2] Johan");
+            break;
+        case -6559:
+            sprintf(name, "[2] Tenma");
+            break;
+        case -8901:
+            sprintf(name, "[3] Grayson");
+            break;
+        case -8753:
+            sprintf(name, "[3] Pwincess");
+            break;
+        case -8667:
+            sprintf(name, "[3] Alex");
+            break;
+        case -6425:
+            sprintf(name, "[4] Michael");
+            break;
+        case -6220:
+            sprintf(name, "[4] Jordan");
+            break;
+        case -6365:
+            sprintf(name, "[4] Andrea");
+            break;
+        case -5115:
+            sprintf(name, "[5] Rudo");
+            break;
+        case -5032:
+            sprintf(name, "[5] Sarah");
+            break;
+        case -5232:
+            sprintf(name, "[5] Megan");
+            break;
+        case -5391:
+            sprintf(name, "[6] Wybie");
+            break;
+        case -5581:
+            sprintf(name, "[6] Shoko");
+            break;
+        case -5684:
+            sprintf(name, "[6] Noelle");
+            break;
+
+        default:
+            sprintf(name, "[?] Unknown");
+            break;
+    }
+
+    Font::GZ_drawStr(name, proj2d.x, proj2d.y, COLOR_GOAT_LABEL, GZ_checkDropShadows(), GOAT_LABEL_SIZE);
+}
+
 KEEP_FUNC void execute() {
     if (g_triggerViewFlags[VIEW_LOAD_ZONES].active) {
         searchActorForCallback(fpcNm_SCENE_EXIT_e, drawSceneExit);
@@ -512,4 +598,11 @@ KEEP_FUNC void execute() {
         searchActorForCallback(fpcNm_E_RB_e, drawLeeverData);
     }
 }
+
+KEEP_FUNC void draw() {
+    if (g_triggerViewFlags[VIEW_GOAT_NAMES].active) {
+        searchActorForCallback(fpcNm_COW_e, drawGoats); // needs to be in draw loop
+    }
+}
+
 }  // namespace TriggerViewer
