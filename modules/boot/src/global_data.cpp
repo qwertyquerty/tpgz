@@ -11,6 +11,7 @@ KEEP_VAR u8 g_collisionRaise = 1;
 
 KEEP_VAR fopAc_ac_c* g_currentActor;
 KEEP_VAR bool g_actorViewEnabled;
+KEEP_VAR bool g_skipGameFrame;
 
 KEEP_VAR TriggerViewItem g_triggerViewFlags[TRIGGER_VIEW_MAX] = {
     {VIEW_LOAD_ZONES, false},
@@ -24,6 +25,7 @@ KEEP_VAR TriggerViewItem g_triggerViewFlags[TRIGGER_VIEW_MAX] = {
     {VIEW_ATTN_DISTS, false},
     {VIEW_MIST_AVOID, false},
     {VIEW_LEEVER_RANGE, false},
+    {VIEW_GOAT_NAMES, false},
 };
 
 KEEP_VAR ProjectionLine g_ljaProjectionLine;
