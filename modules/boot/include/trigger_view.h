@@ -14,6 +14,7 @@ enum TriggerViewIndex {
     VIEW_TRANSFORM_DISTS,
     VIEW_TW_GATES,
     VIEW_LEEVER_RANGE,
+    VIEW_GOAT_NAMES,
 
     TRIGGER_VIEW_MAX,
 };

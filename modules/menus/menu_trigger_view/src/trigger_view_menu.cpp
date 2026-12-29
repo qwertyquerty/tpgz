@@ -53,6 +53,10 @@ static bool viewLeeverRangeActive() {
     return g_triggerViewFlags[VIEW_LEEVER_RANGE].active;
 }
 
+static bool viewGoatNamesActive() {
+    return g_triggerViewFlags[VIEW_GOAT_NAMES].active;
+}
+
 static Line lines[TRIGGER_VIEW_MAX + 1] = {
     {"attention distances", VIEW_ATTN_DISTS, "view actor attention ranges", true,
     viewAttnDistsActive},
@@ -76,6 +80,8 @@ static Line lines[TRIGGER_VIEW_MAX + 1] = {
     viewTwGatesActive},
     {"leever ranges", VIEW_LEEVER_RANGE, "view leever ranges", true,
     viewLeeverRangeActive},
+    {"goat names", VIEW_GOAT_NAMES, "view the names of the ranch goats", true,
+    viewGoatNamesActive},
     {"opacity:", TRIGGER_VIEW_MAX, "the opacity of drawn geometry"},
 };
 
